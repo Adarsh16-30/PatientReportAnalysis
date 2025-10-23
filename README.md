@@ -32,6 +32,48 @@ Start the Ollama Server in a terminal (and leave it running):
 <pre>ollama pull mistral</pre>
 </li>
 </ol>
+<h3>📊 Example Dataset for Testing</h3>
+<p>This project was developed and tested using synthetic patient data from the Kaggle Synthea EHR dataset:</p>
+<ul>
+<li><b>Dataset link:</b> <a href="https://www.kaggle.com/datasets/smart-player/synthea-ehr-jsons">Synthea EHR JSONs (Kaggle)</a></li>
+</ul>
+<p>Download this dataset and use the provided JSON files to try out the analysis features and pipeline in this project.</p>
+<p>The sample and conversion utilities in <code>utils/sample.py</code> help process bulk FHIR files and generate flat patient records.</p>
+<p><i><b>Note:</b> This dataset contains fully synthetic medical data and is suited for educational, research, and demo purposes with PatientReportAnalysis.</i></p>
+<h4>How to Convert Synthea FHIR JSONs for Project Input</h4>
+<p>If you want to test the project with synthetic patient data, you can use the Synthea EHR dataset on Kaggle.</p>
+<p><b>Step-by-step instructions for conversion:</b></p>
+<ol>
+<li>
+<p>Download the Synthea EHR dataset from Kaggle and extract the JSON files into a directory, for example:</p>
+<pre>
+data/fhir/
+</pre>
+</li>
+<li>
+<p>Run the conversion script to create flat patient records compatible with the project agents:</p>
+<pre>
+python utils/sample.py
+</pre>
+<ul>
+<li>Samples 20 random <code>.json</code> files from <code>data/fhir</code></li>
+<li>Converts each using <code>patient_convert.py</code></li>
+<li>Outputs flat JSONs into <code>data/sample_patients/</code></li>
+</ul>
+</li>
+<li>
+<p>Find your flat patient records for analysis in:</p>
+<pre>
+data/sample_patients/
+</pre>
+</li>
+</ol>
+<p>You can use these as direct input for <code>main.py</code> or upload via the Streamlit app.</p>
+<p><b>Customization:</b></p>
+<ul>
+<li>Change the number of samples by editing <code>n_samples</code> in <code>utils/sample.py</code></li>
+<li>Change input/output directories as needed.</li>
+</ul>
 <h3>▶️ Usage</h3>
 <p>Make sure your <code>ollama serve</code> process is running in a separate terminal before starting the app.</p>
 <h4>Streamlit Web App</h4>

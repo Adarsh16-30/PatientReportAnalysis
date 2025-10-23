@@ -1,0 +1,32 @@
+# Python virtual environment folder
+venv/
+
+# Python bytecode and caches
+__pycache__/
+*.pyc
+*.pyo
+
+# Output files (auto-generated summary/results)
+outputs/
+*.log
+
+# Data files you don’t want on Git by default (add/remove as needed)
+data/
+
+# Temporary or environment files
+.env
+*.tmp
+*.temp
+
+# VSCode editor config
+.vscode/
+
+# Mac and Windows system files
+.DS_Store
+Thumbs.db
+
+# Streamlit hidden config if used
+.streamlit/
+
+# Ignore ollama model cache if placed locally (optional)
+.ollama/
